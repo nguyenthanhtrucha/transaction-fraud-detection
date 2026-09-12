@@ -1,0 +1,64 @@
+/* hệ thống giám sát giao dịch và phát hiện gian lận — Dark mode. Bật bằng [data-theme="dark"]. Không đổi ý nghĩa token, chỉ đổi giá trị.
+   Than chì trung tính + xanh chanh phát sáng làm màu nhấn (số liệu, nút chính, mục đang chọn). */
+[data-theme="dark"]{
+--canvas:#1C1D1F;--surface-1:#2A2B2D;--surface-2:#303133;--surface-3:#38393B;
+--n-0:#1C1D1F;--n-25:#26272A;--n-50:#2C2D30;--n-100:#333437;--n-150:#3B3C3F;
+--n-200:#45464A;--n-300:#5C5D61;--n-400:#8A8C90;--n-500:#9C9EA2;--n-600:#B9BBBE;
+--n-700:#D4D6D8;--n-800:#E6E7E8;--n-900:#F3F4F2;--n-950:#141516;
+
+/* Chrome — sidebar hoà vào nền tối; mục đang chọn là dải xanh chanh, chữ đen */
+--chrome-bg:#1E1F21;--chrome-bg-header:#1E1F21;--chrome-raised:#2A2B2D;
+--chrome-fg:#C9CBC6;--chrome-fg-strong:#F3F4F0;--chrome-fg-dim:#8E918B;
+--chrome-hover:rgba(255,255,255,.05);
+--chrome-active:linear-gradient(90deg,#C8F76C 0%,#9BE22E 100%);
+--chrome-active-fg:#141516;--chrome-active-icon:#141516;
+--chrome-border:rgba(255,255,255,.06);--chrome-border-strong:rgba(255,255,255,.12);
+--chrome-nav-accent:#141516;--chrome-signal:#B6F24A;
+--chrome-count-bg:rgba(255,255,255,.08);--chrome-count-fg:#C9CBC6;
+--chrome-count-danger-bg:rgba(239,68,68,.22);--chrome-count-danger-fg:#FCA5A5;
+
+--teal-50:rgba(182,242,74,.10);--teal-100:rgba(182,242,74,.16);--teal-200:rgba(182,242,74,.28);--teal-300:#7FB82A;
+--teal-400:#9BE22E;--teal-500:#B6F24A;--teal-600:#B6F24A;--teal-700:#C8F76C;--teal-800:#E4FBB8;
+--signal:#B6F24A;--signal-dim:#7FB82A;--mint:rgba(182,242,74,.10);
+
+--risk-low-fg:#A7E0C4;--risk-low-bg:rgba(79,179,154,.14);--risk-low-bd:rgba(79,179,154,.32);--risk-low-solid:#4FB39A;
+--risk-med-fg:#F5D76E;--risk-med-bg:rgba(226,190,53,.14);--risk-med-bd:rgba(226,190,53,.32);--risk-med-solid:#E2BE35;
+--risk-high-fg:#FDBA8C;--risk-high-bg:rgba(240,146,79,.15);--risk-high-bd:rgba(240,146,79,.34);--risk-high-solid:#F0924F;
+--risk-crit-fg:#FCA5A5;--risk-crit-bg:rgba(239,83,80,.16);--risk-crit-bd:rgba(239,83,80,.36);--risk-crit-solid:#EF5350;
+
+--ok-fg:#C8F76C;--ok-bg:rgba(182,242,74,.12);--ok-bd:rgba(182,242,74,.30);--ok-solid:#9BE22E;
+--info-fg:#93C5FD;--info-bg:rgba(96,165,250,.14);--info-bd:rgba(96,165,250,.32);--info-solid:#60A5FA;
+--warn-fg:#F5D76E;--warn-bg:rgba(226,190,53,.14);--warn-bd:rgba(226,190,53,.32);--warn-solid:#E2BE35;
+--danger-fg:#FCA5A5;--danger-bg:rgba(239,83,80,.16);--danger-bd:rgba(239,83,80,.36);--danger-solid:#EF5350;
+--purple-fg:#C4B5FD;--purple-bg:rgba(167,139,250,.15);--purple-bd:rgba(167,139,250,.34);--purple-solid:#A78BFA;
+--brand-fg:#C8F76C;--brand-bg:rgba(182,242,74,.12);--brand-bd:rgba(182,242,74,.30);--brand-solid:#B6F24A;
+
+/* Chữ: trắng ngà → xám ấm; muted/faint vẫn ≥4.5:1 trên khối #2A2B2D */
+--text-primary:#F3F4F0;--text-secondary:#C4C6C1;--text-muted:#A5A8A2;
+--text-faint:#9A9D97;--text-inverse:#141516;--text-link:#B6F24A;
+--surface-page:#1C1D1F;--surface-card:#2A2B2D;--surface-raised:#303133;
+--surface-sunken:#232426;--surface-hover:#323336;--surface-active:#38393B;
+--surface-selected:rgba(182,242,74,.10);--surface-inverse:#F3F4F0;
+--border-subtle:rgba(255,255,255,.07);--border-default:rgba(255,255,255,.11);--border-strong:rgba(255,255,255,.20);
+--accent:#B6F24A;--accent-hover:#C8F76C;--accent-press:#9BE22E;
+--accent-fg:#141516;--accent-subtle:rgba(182,242,74,.12);--accent-border:rgba(182,242,74,.32);
+--focus-ring:rgba(182,242,74,.30);--overlay:rgba(0,0,0,.62);
+
+--role-analyst-fg:#D4D6D8;--role-analyst-bg:rgba(255,255,255,.07);--role-analyst-bd:rgba(255,255,255,.14);
+--role-officer-fg:#93C5FD;--role-officer-bg:rgba(96,165,250,.14);--role-officer-bd:rgba(96,165,250,.32);
+--role-admin-fg:#C4B5FD;--role-admin-bg:rgba(167,139,250,.15);--role-admin-bd:rgba(167,139,250,.34);
+
+--shell-frame:linear-gradient(160deg,#2A2B2E 0%,#252628 55%,#212224 100%);
+--tile-red:#F87171;--tile-orange:#FB923C;--tile-amber:#FACC15;--tile-green:#B6F24A;
+--tile-teal:#2DD4BF;--tile-blue:#60A5FA;--tile-purple:#A78BFA;--tile-slate:#CBD5E1;
+--tile-shadow:0 16px 32px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05);
+--chart-bar:rgba(182,242,74,.45);--chart-bar-strong:#B6F24A;--chart-glow:0 0 18px rgba(182,242,74,.55);
+--tooltip-bg:#161718;--tooltip-fg:#B6F24A;
+--btn-primary-bg:linear-gradient(90deg,#C8F76C 0%,#9BE22E 100%);
+--btn-primary-hover:linear-gradient(90deg,#D4FA8A 0%,#B6F24A 100%);
+--btn-primary-press:linear-gradient(90deg,#B6F24A 0%,#8FD93A 100%);
+--btn-primary-fg:#141516;
+--btn-primary-shadow:0 8px 20px -8px rgba(182,242,74,.55);
+--btn-soft-hover:rgba(182,242,74,.10);--btn-soft-press:rgba(182,242,74,.16);--btn-soft-border:rgba(182,242,74,.45);
+}
+

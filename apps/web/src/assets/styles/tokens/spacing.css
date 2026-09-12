@@ -1,0 +1,22 @@
+:root{
+--space-0:0;--space-1:2px;--space-2:4px;--space-3:6px;--space-4:8px;--space-5:12px;
+--space-6:16px;--space-7:20px;--space-8:24px;--space-9:32px;--space-10:40px;
+--space-11:48px;--space-12:64px;--space-13:80px;
+
+/* Radius: khối mềm, hiện đại nhưng vẫn enterprise. Shell > panel > control. */
+--radius-xs:4px;--radius-sm:7px;--radius-md:10px;--radius-lg:14px;--radius-xl:18px;
+--radius-2xl:24px;--radius-3xl:30px;--radius-pill:999px;
+/* Khung làm việc bo tròn lớn; các khối 29px; nút dạng viên thuốc. */
+--radius-shell:53px;--radius-nav:22px;--radius-panel:29px;--radius-control:9px;
+--radius-button:999px;
+
+--border-width:1px; /* @kind spacing */
+--border-width-strong:1.5px; /* @kind spacing */
+
+/* Rail cố định — enterprise density (§23) */
+--sidebar-width:236px;--sidebar-width-collapsed:56px;
+--header-height:52px;--topbar-height:52px;--footer-height:30px;--page-max:1440px;--content-gutter:24px;
+--inspector-width:360px;--row-height:40px;--row-height-compact:34px;
+--control-height-sm:28px;--control-height:34px;--control-height-lg:38px;
+}
+

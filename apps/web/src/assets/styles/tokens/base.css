@@ -1,0 +1,15 @@
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light}
+[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--surface-page);color:var(--text-primary);font:var(--type-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--text-link);text-decoration:none;border-bottom:1px solid var(--accent-border);transition:var(--transition-control)}
+a:hover{color:var(--accent-hover);border-bottom-color:var(--accent)}
+/* Focus luôn phải nhìn thấy — keyboard triage phụ thuộc vào nó (§31) */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+::selection{background:var(--teal-200);color:var(--teal-800)}
+h1,h2,h3,h4{margin:0;letter-spacing:var(--track-heading)}
+/* Số liệu so sánh theo cột luôn dùng mono + tabular */
+.vg-num,td.vg-num{font:var(--type-numeric);font-variant-numeric:tabular-nums}
+.vg-label{font:var(--type-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-muted)}
+.vg-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+

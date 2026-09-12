@@ -1,0 +1,38 @@
+:root{
+/* Toàn bộ giao diện dùng Be Vietnam Pro, kể cả mã / số liệu (canh cột bằng tabular-nums).
+   Ngoại lệ duy nhất: tiêu đề hero trang giới thiệu (Playfair Display, đặt riêng). */
+--font-sans:"Be Vietnam Pro","Segoe UI",Helvetica,Arial,sans-serif;
+--font-mono:"Be Vietnam Pro","Segoe UI",Helvetica,Arial,sans-serif;
+
+/* Display 32 · Page title 24 · Section 20 · Panel 16 · Body 14 · Dense 13 · Hint 12 · Label 11 */
+--text-2xs:11px;--text-xs:12px;--text-sm:13px;--text-md:14px;--text-lg:16px;
+--text-xl:18px;--text-2xl:20px;--text-3xl:24px;--text-4xl:28px;--text-5xl:32px;
+
+--lh-tight:1.15; /* @kind other */
+--lh-snug:1.3; /* @kind other */
+--lh-normal:1.45; /* @kind other */
+--lh-relaxed:1.6; /* @kind other */
+
+--fw-regular:400; /* @kind font */
+--fw-medium:500; /* @kind font */
+--fw-semibold:600; /* @kind font */
+--fw-bold:700; /* @kind font */
+
+--track-display:-.02em; /* @kind font */
+--track-heading:-.01em; /* @kind font */
+--track-body:0; /* @kind font */
+--track-label:.06em; /* @kind font */
+--track-label-tight:.04em; /* @kind font */
+--track-logo:.18em; /* @kind font */
+
+--type-display:var(--fw-semibold) var(--text-5xl)/var(--lh-tight) var(--font-sans);
+--type-h1:var(--fw-semibold) var(--text-3xl)/var(--lh-snug) var(--font-sans);
+--type-h2:var(--fw-semibold) var(--text-2xl)/var(--lh-snug) var(--font-sans);
+--type-h3:var(--fw-semibold) var(--text-lg)/var(--lh-snug) var(--font-sans);
+--type-body:var(--fw-regular) var(--text-md)/var(--lh-normal) var(--font-sans);
+--type-body-sm:var(--fw-regular) var(--text-sm)/var(--lh-normal) var(--font-sans);
+--type-label:var(--fw-semibold) var(--text-2xs)/var(--lh-snug) var(--font-sans);
+--type-table:var(--fw-regular) var(--text-sm)/1.4 var(--font-sans);
+--type-numeric:var(--fw-medium) var(--text-sm)/1.4 var(--font-mono);
+}
+

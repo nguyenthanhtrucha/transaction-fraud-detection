@@ -1,0 +1,83 @@
+/* hệ thống giám sát giao dịch và phát hiện gian lận — Canvas warm-neutral + graphite chrome.
+   Chrome và workspace dùng cùng hệ neutral; phân cấp bằng surface step và divider,
+   không bằng tương phản đen-trắng. Màu không bao giờ là tín hiệu duy nhất. */
+:root{
+/* ── Canvas & surface ───────────────────────────────────────────────────── */
+--canvas:#FFFFFF;
+--surface-1:#FFFFFF;--surface-2:#F5F8F0;--surface-3:#EEF1E9;
+
+/* ── Neutral ramp — graphite → warm light ──────────────────────────────── */
+--n-0:#FFFFFF;--n-25:#FBFDF7;--n-50:#F5F8F0;--n-100:#EEF1E9;--n-150:#E5EAE1;
+--n-200:#DDE4DC;--n-300:#C8D3CC;--n-400:#616C72;--n-500:#5B666C;--n-600:#4F5A62;
+--n-700:#3B4A56;--n-800:#293743;--n-900:#17212B;--n-950:#101820;
+
+/* ── Chrome — header + sidebar + footer. Pale sage, hoà vào workspace (không navy block). ── */
+--chrome-bg:#EAF5E4;--chrome-bg-header:#EEF8E9;--chrome-raised:#FFFFFF;
+--chrome-fg:#3B4A56;--chrome-fg-strong:#17212B;--chrome-fg-dim:#5B666C;
+--chrome-hover:rgba(23,33,43,.05);--chrome-active:#DCEFC6;
+--chrome-border:#D6E8CA;--chrome-border-strong:#C2DAB0;
+--chrome-nav-accent:#2A6656;--chrome-signal:#2A6656;
+--chrome-count-bg:rgba(23,33,43,.07);--chrome-count-fg:#4F5A62;
+--chrome-count-danger-bg:#F7DCDC;--chrome-count-danger-fg:#9B2226;
+
+/* ── hệ thống giám sát giao dịch và phát hiện gian lận accent — muted teal, dùng tiết chế. Không bao giờ biểu thị risk. ── */
+--teal-50:#EAF3EE;--teal-100:#D7E9DF;--teal-200:#BFDCD0;--teal-300:#8FC0AE;
+--teal-400:#5FA791;--teal-500:#3C8570;--teal-600:#2A6656;--teal-700:#215246;--teal-800:#1A4238;
+/* Emerald-cyan cho live signal trên nền chrome tối */
+--signal:#4FB39A;--signal-dim:#2F7F6C;--mint:#E2F3EC;
+
+/* ── Risk ramp — LOW là teal/green trung tính, không phải màu cảnh báo ──── */
+--risk-low-fg:#215246;--risk-low-bg:#EAF3EE;--risk-low-bd:#BFDCD0;--risk-low-solid:#4F937D;
+--risk-med-fg:#7A5A0B;--risk-med-bg:#FBF5DF;--risk-med-bd:#EEDFA8;--risk-med-solid:#C4A017;
+--risk-high-fg:#9A3412;--risk-high-bg:#FBEEE2;--risk-high-bd:#F0C9A4;--risk-high-solid:#E07B39;
+--risk-crit-fg:#9B2226;--risk-crit-bg:#FBEBEB;--risk-crit-bd:#F0C8C8;--risk-crit-solid:#C8383C;
+
+/* ── Semantic — tách hoàn toàn khỏi risk ───────────────────────────────── */
+--ok-fg:#1B6B43;--ok-bg:#E6F4EB;--ok-bd:#C2E3CE;--ok-solid:#2E8B57;
+--info-fg:#1D4E6B;--info-bg:#E6F0F5;--info-bd:#C2DAE5;--info-solid:#2E7BA0;
+--warn-fg:#7A5A0B;--warn-bg:#FBF5DF;--warn-bd:#EEDFA8;--warn-solid:#C4A017;
+--danger-fg:#9B2226;--danger-bg:#FBEBEB;--danger-bd:#F0C8C8;--danger-solid:#C8383C;
+--purple-fg:#4C3A79;--purple-bg:#EDEAF5;--purple-bd:#D5CEE8;--purple-solid:#6B5AA0;
+--brand-fg:#215246;--brand-bg:#EAF3EE;--brand-bd:#BFDCD0;--brand-solid:#2A6656;
+
+/* ── Alias ngữ nghĩa — component luôn dùng nhóm này ────────────────────── */
+/* text-muted/faint đạt ≥4.5:1 trên nền nhạt nhất chúng thực sự nằm lên (--surface-3 #EEF1E9) */
+--text-primary:#17212B;--text-secondary:#4F5A62;--text-muted:#5B666C;
+--text-faint:#616C72;--text-inverse:#FFFFFF;--text-link:var(--teal-600);
+--surface-page:var(--canvas);--surface-card:#FFFFFF;--surface-raised:#FFFFFF;
+--surface-sunken:#EEF1E9;--surface-hover:#F5F8F0;--surface-active:#EEF1E9;
+--surface-selected:#EAF3EE;--surface-inverse:#17212B;
+--border-subtle:#E5EAE1;--border-default:#DDE4DC;--border-strong:#C8D3CC;
+--accent:var(--teal-600);--accent-hover:var(--teal-700);--accent-press:var(--teal-800);
+--accent-fg:#FFFFFF;--accent-subtle:#EAF3EE;--accent-border:#BFDCD0;
+--focus-ring:rgba(42,102,86,.26);--overlay:rgba(23,33,43,.52);
+
+/* Alias tương thích cho SidebarNav */
+--sidebar-bg:var(--chrome-bg);--sidebar-fg:var(--chrome-fg);--sidebar-fg-active:var(--chrome-fg-strong);
+--sidebar-hover:var(--chrome-hover);--sidebar-active:var(--chrome-active);
+--sidebar-border:var(--chrome-border);--sidebar-accent:var(--chrome-nav-accent);
+
+/* ── Role — không dùng lại màu risk ────────────────────────────────────── */
+--role-analyst-fg:#3B4A56;--role-analyst-bg:#EEF1E9;--role-analyst-bd:#DDE4DC;
+--role-officer-fg:#1D4E6B;--role-officer-bg:#E6F0F5;--role-officer-bd:#C2DAE5;
+--role-admin-fg:#4C3A79;--role-admin-bg:#EDEAF5;--role-admin-bd:#D5CEE8;
+
+/* ── Theme-aware surfaces that used to be hard-coded (dark mode overrides them) ── */
+--shell-frame:linear-gradient(160deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.70) 55%, rgba(234,245,228,.58) 100%);
+--chrome-active-fg:var(--chrome-fg-strong);--chrome-active-icon:var(--chrome-nav-accent);
+/* Overview tiles: one colour per family (icon, glow, watermark, hairline). */
+--tile-red:#B42318;--tile-orange:#C2570C;--tile-amber:#A16207;--tile-green:#1F6B52;
+--tile-teal:#0F766E;--tile-blue:#1D4ED8;--tile-purple:#6D28D9;--tile-slate:#334155;
+--tile-shadow:none;
+/* Trend bars + tooltip. */
+--chart-bar:#BFEA93;--chart-bar-strong:#7CC44F;--chart-glow:none;
+--tooltip-bg:#17212B;--tooltip-fg:#FFFFFF;
+/* Buttons — one lime family for every primary action, light and dark alike. */
+--btn-primary-bg:linear-gradient(90deg,#D4FA8A 0%,#B6F24A 45%,#8FD93A 100%);
+--btn-primary-hover:linear-gradient(90deg,#DEFB9E 0%,#C2F55E 45%,#9BE22E 100%);
+--btn-primary-press:linear-gradient(90deg,#B6F24A 0%,#8FD93A 100%);
+--btn-primary-fg:#141516;
+--btn-primary-shadow:0 8px 18px -10px rgba(111,170,40,.85);
+--btn-soft-hover:#F2F8E8;--btn-soft-press:#E6F2D3;--btn-soft-border:#9BE22E;
+}
+

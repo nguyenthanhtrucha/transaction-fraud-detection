@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="72" viewBox="0 0 310 72" fill="none">
+  <g transform="translate(8 4)">
+    <path d="M7 16H28L38 26H57" stroke="#0F6B66" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M7 32H24L35 21L46 32H57" stroke="#0F6B66" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M7 48H29L40 37H57" stroke="#0F6B66" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    <circle cx="35" cy="21" r="6.2" fill="#D2570F" stroke="#FFFFFF" stroke-width="2.3"></circle>
+    <circle cx="16" cy="16" r="2.8" fill="#0F6B66"></circle>
+    <circle cx="50" cy="48" r="2.8" fill="#0F6B66"></circle>
+  </g><text x="86" y="31" fill="#171B21" font-family="Be Vietnam Pro, IBM Plex Sans, Helvetica, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.7"><tspan x="86" dy="0">TRANSACTION MONITORING</tspan><tspan x="86" dy="18">&amp; FRAUD DETECTION</tspan></text>
+</svg>

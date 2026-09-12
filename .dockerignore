@@ -1,0 +1,11 @@
+# Build context is the repo root because apps/api/Dockerfile also copies database/.
+# Send only those two folders, without secrets or caches.
+*
+!apps/api/
+!database/
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/

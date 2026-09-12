@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+node_modules/
+dist/
+.local/
+*.log
+.npm-cache/
+# Temporary work and Office lock files.
+tmp/
+docs/design-source/
+docs/gd1/
+docs/gd2/
+docs/gd3/
+*.dump
+*.bak
+*.backup
+*.pem
+*.p12
+*.pfx
+~$*

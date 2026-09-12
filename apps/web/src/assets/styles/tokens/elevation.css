@@ -1,0 +1,18 @@
+:root{
+/* Flat by default. Elevation means "floats above the page", never decoration. */
+--shadow-0:none;
+--shadow-1:0 1px 2px rgba(16,24,32,.06);
+--shadow-2:0 1px 3px rgba(16,24,32,.08),0 6px 16px -6px rgba(16,24,32,.10);
+--shadow-3:0 12px 32px -8px rgba(16,24,32,.20),0 2px 6px rgba(16,24,32,.08);
+--shadow-inset-top:inset 0 1px 0 rgba(255,255,255,.06);
+--ring-focus:0 0 0 3px var(--focus-ring);
+--ring-danger:0 0 0 3px rgba(176,27,27,.28);
+}
+/* Dark: deeper, softer shadows so cards lift off the charcoal ground. */
+[data-theme="dark"]{
+--shadow-1:0 1px 2px rgba(0,0,0,.45);
+--shadow-2:0 2px 4px rgba(0,0,0,.4),0 10px 22px -10px rgba(0,0,0,.65);
+--shadow-3:0 18px 38px -12px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);
+--shadow-inset-top:inset 0 1px 0 rgba(255,255,255,.05);
+}
+
