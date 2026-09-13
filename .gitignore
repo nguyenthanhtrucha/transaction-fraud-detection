@@ -13,6 +13,10 @@ dist/
 .npm-cache/
 # Temporary work and Office lock files.
 tmp/
+tmp_image*.png
+word_baoCao/
+testBaoCao/
+docs/thesis/assets/screenshots/
 docs/design-source/
 docs/gd1/
 docs/gd2/
@@ -21,6 +25,7 @@ docs/gd3/
 *.bak
 *.backup
 *.pem
+*.key
 *.p12
 *.pfx
 ~$*

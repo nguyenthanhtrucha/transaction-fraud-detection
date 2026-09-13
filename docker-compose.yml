@@ -37,6 +37,7 @@ services:
       REDIS_URL: redis://redis:6379/0
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
       INGESTION_API_KEY_HASH: ${INGESTION_API_KEY_HASH:?Set INGESTION_API_KEY_HASH in .env}
+      DEMO_INGESTION_API_KEY_HASH: ${DEMO_INGESTION_API_KEY_HASH:-}
       DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-}
       EVIDENCE_STORAGE_DIR: /app/evidence-storage
     depends_on:
@@ -70,6 +71,20 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
+    restart: unless-stopped
+  simulator:
+    build: *api_build
+    profiles: [demo]
+    environment:
+      <<: *api_env
+      TMFD_API_URL: http://api:8000
+      TMFD_INGESTION_API_KEY: ${DEMO_INGESTION_API_KEY:-}
+    command: [python, -m, database.simulator.live_stream, --delay, '4.2', --scenario-every, '60']
+    depends_on:
+      api:
+        condition: service_healthy
+      worker:
+        condition: service_started
     restart: unless-stopped
   web:
     build:

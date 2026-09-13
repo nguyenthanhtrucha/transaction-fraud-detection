@@ -28,7 +28,9 @@ QUEUE_VISIBILITY_SECONDS=120
 
 Redis cần hỗ trợ Streams và XAUTOCLAIM (Redis 6.2+). Docker dùng Redis 7.4, AOF/everysec, volume riêng và noeviction. DB và Redis không publish port ra host trong Compose. Backend/frontend bind loopback. Redis dùng noeviction nghĩa là khi thiếu RAM, publish có thể thất bại; outbox PostgreSQL giữ job để gửi lại, không bỏ job cũ.
 
-Trên máy hiện tại: Memurai Developer 4.2.3 được tải qua endpoint Download chính thức, chữ ký Authenticode hợp lệ, giải nén vào `.local/memurai/`. Chạy ở loopback 56379 với dữ liệu AOF trong `.local/redis-data/`. Không cài Windows service hoặc thay đổi firewall. Đây là server tương thích Redis trên Windows, không phải Docker Redis. Bản Developer tự dừng sau 10 ngày và không dùng cho production. Bản ZIP không chứa bộ chạy này; máy mới lấy tại https://www.memurai.com/get-memurai hoặc dùng Docker Compose.
+Máy phát triển Windows có thể dùng Redis container trên loopback 56379 hoặc một server tương thích Redis
+6.2+. Không lưu binary, AOF hay cấu hình riêng của máy trong repository. Máy mới nên dùng Docker Compose;
+danh sách công nghệ và cách kiểm tra nằm tại [tooling](../../tooling/README.md).
 
 Nguồn: [Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/), [XAUTOCLAIM](https://redis.io/docs/latest/commands/xautoclaim/), [Redis trên Windows qua Memurai](https://redis.io/tutorials/howtos/how-to-run-redis-on-windows-natively-with-memurai/).
 

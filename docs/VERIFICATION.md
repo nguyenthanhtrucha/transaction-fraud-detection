@@ -9,6 +9,9 @@
 | Alembic/ORM drift | **PASS** — không phát hiện migration mới ngoài lịch sử hiện hành |
 | Frontend test | **35 passed** trong 7 test files |
 | React production build | **PASS** — Vite xử lý 1.657 module |
+| Repository hygiene | **PASS** — không có file cấm hoặc secret pattern độ tin cậy cao được track |
+| Docker Compose | **PASS** — cấu hình thường và profile `demo` đều hợp lệ |
+| PowerShell | **PASS** — script mới parse trên PowerShell 7 và chạy trên Windows PowerShell 5.1 |
 
 Các cảnh báo còn lại đến từ API đã deprecated trong dependency `python-jose` và Starlette, không làm
 thất bại kiểm thử.
@@ -35,4 +38,4 @@ npm run build
 Để chạy thêm kiểm tra Redis protocol thật, khởi động một Redis riêng cho test và đặt
 `REDIS_TEST_URL`. Không dùng Redis hoặc database production cho bộ kiểm thử.
 
-Không có `.env`, database dump, evidence, log hoặc dữ liệu runtime trong repository.
+Không có `.env`, database dump, evidence, log hoặc dữ liệu runtime được Git theo dõi.

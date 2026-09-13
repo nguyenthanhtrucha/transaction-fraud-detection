@@ -536,7 +536,7 @@ export default function LandingPage() {
           }}
         >
           <span style={{ font: '400 13px/1.5 var(--font-sans)', color: '#8E918B' }}>
-            © {new Date().getFullYear()} hệ thống giám sát giao dịch và phát hiện gian lận · @copyright NguyenThanhTrucHa
+            © {new Date().getFullYear()} Transaction Monitoring &amp; Fraud Detection. Bảo lưu mọi quyền.
           </span>
           <a href="#/" onClick={toTop} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             Lên đầu trang <Icon name="arrow-up" size={15} />
@@ -557,4 +557,3 @@ function FootCol({ title, children }) {
     </div>
   );
 }
-

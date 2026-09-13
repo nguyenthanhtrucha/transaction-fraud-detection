@@ -4,6 +4,8 @@
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $owners = @((Join-Path $projectRoot '.venv\Scripts\python.exe'), 'C:\Program Files\nodejs\node.exe')
+$nodeCommand = Get-Command 'node' -ErrorAction SilentlyContinue
+if ($nodeCommand -and $owners -notcontains $nodeCommand.Source) { $owners += $nodeCommand.Source }
 foreach ($name in 'simulator', 'web', 'api', 'worker') {
     $pidFile = Join-Path $projectRoot ".local\$name.pid"
     if (-not (Test-Path -LiteralPath $pidFile)) { continue }

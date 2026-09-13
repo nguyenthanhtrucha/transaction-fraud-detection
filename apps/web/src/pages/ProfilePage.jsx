@@ -4,6 +4,7 @@ import { Panel, DefinitionList, Input, Button, InlineAlert, RoleBadge } from '..
 import { Dialog } from '../components/feedback/Dialog';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { changePassword, updateAvatar, updateMe } from '../api/endpoints.js';
+import { setLogoutReason } from '../api/http.js';
 import { fmtDateTime } from '../logic/format.js';
 import UserAvatar from '../layout/UserAvatar.jsx';
 
@@ -126,6 +127,7 @@ export default function ProfilePage({ toast }) {
     try {
       await changePassword(pw.current, pw.next);
       toast?.({ tone: 'success', title: 'Đã đổi mật khẩu', body: 'Vui lòng đăng nhập lại bằng mật khẩu mới.' });
+      setLogoutReason('password-changed');
       await logout();
       navigate('/login', { replace: true });
     } catch (err) {
@@ -237,6 +239,16 @@ export default function ProfilePage({ toast }) {
           <Panel title="Đổi mật khẩu">
             <form onSubmit={onChangePassword} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <Input
+                id="password-username"
+                name="username"
+                label="Tên đăng nhập"
+                autoComplete="username"
+                value={user.username}
+                readOnly
+              />
+              <Input
+                id="current-password"
+                name="currentPassword"
                 label="Mật khẩu hiện tại"
                 type="password"
                 autoComplete="current-password"
@@ -244,6 +256,8 @@ export default function ProfilePage({ toast }) {
                 onChange={(e) => setPw((p) => ({ ...p, current: e.target.value }))}
               />
               <Input
+                id="new-password"
+                name="newPassword"
                 label="Mật khẩu mới"
                 type="password"
                 autoComplete="new-password"
@@ -251,6 +265,8 @@ export default function ProfilePage({ toast }) {
                 onChange={(e) => setPw((p) => ({ ...p, next: e.target.value }))}
               />
               <Input
+                id="confirm-password"
+                name="confirmPassword"
                 label="Xác nhận mật khẩu mới"
                 type="password"
                 autoComplete="new-password"
@@ -295,4 +311,3 @@ export default function ProfilePage({ toast }) {
     </div>
   );
 }
-

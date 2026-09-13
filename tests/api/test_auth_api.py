@@ -64,7 +64,15 @@ def test_password_change_revokes_other_sessions(client, db):
     assert client.post(path, json={'current_password': PASSWORD, 'new_password': NEW_PASSWORD}, headers=auth).status_code == 200
     assert client.post('/auth/refresh', json={'refresh_token': tokens['refresh_token']}).status_code == 401
     assert login(client, user['name']).status_code == 401
-    assert login(client, user['name'], NEW_PASSWORD).status_code == 200
+    second_session = login(client, user['name'], NEW_PASSWORD).json()
+    # Regression: changing the password again after a fresh login must persist;
+    # neither the original nor the previous password may become valid again.
+    third_password = 'ThirdPassword456!'
+    assert client.post(path, json={'current_password': NEW_PASSWORD, 'new_password': third_password},
+                       headers=bearer(second_session)).status_code == 200
+    assert login(client, user['name']).status_code == 401
+    assert login(client, user['name'], NEW_PASSWORD).status_code == 401
+    assert login(client, user['name'], third_password).status_code == 200
 
 
 def test_profile_update_and_avatar_validation(client, db):

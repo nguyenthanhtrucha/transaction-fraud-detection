@@ -28,6 +28,7 @@ const CARD_TOKENS = {
 const REASON_TEXT = {
   idle: `Phiên đăng nhập đã kết thúc do không hoạt động ${IDLE_MINUTES} phút. Vui lòng đăng nhập lại.`,
   expired: 'Phiên làm việc đã hết hạn. Vui lòng đăng nhập lại.',
+  'password-changed': 'Mật khẩu đã được cập nhật. Hãy nhập mật khẩu mới; nếu trình duyệt tự điền mật khẩu cũ, hãy xoá giá trị đó trước khi đăng nhập.',
 };
 
 export default function LoginPage() {
@@ -155,6 +156,8 @@ export default function LoginPage() {
           <label style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <span style={{ font: '600 17px/1.3 var(--font-sans)', color: '#E4EAE4' }}>Tên đăng nhập</span>
             <Input
+              id="login-username"
+              name="username"
               size="lg"
               style={{ fontSize: 17 }}
               value={username}
@@ -167,6 +170,8 @@ export default function LoginPage() {
           <label style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <span style={{ font: '600 17px/1.3 var(--font-sans)', color: '#E4EAE4' }}>Mật khẩu</span>
             <Input
+              id="login-password"
+              name="password"
               size="lg"
               style={{ fontSize: 17 }}
               type="password"
@@ -204,4 +209,3 @@ export default function LoginPage() {
     </div>
   );
 }
-

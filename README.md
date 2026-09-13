@@ -29,9 +29,10 @@ transaction-fraud-detection/
 │   ├── api/             API, worker và công cụ quản trị
 │   └── web/             website React
 ├── database/            migration, seed, generator và simulator
-├── docs/                tài liệu kỹ thuật và biên bản kiểm tra
+├── docs/                kiến trúc, bảo mật, giai đoạn và runbook
 ├── scripts/             thiết lập và vận hành cục bộ
 ├── tests/               unit, API, integration và smoke test
+├── tooling/             yêu cầu công nghệ và kiểm tra máy mới
 ├── docker-compose.yml
 └── .env.example
 ```
@@ -96,4 +97,8 @@ không tự kết luận hành vi vi phạm, phong tỏa tài khoản hoặc g�
 
 Tài liệu chi tiết: [backend](apps/api/README.md), [frontend](apps/web/README.md),
 [database](database/README.md), [kiểm thử](tests/README.md) và
-[hàng đợi realtime](docs/architecture/realtime-queue.md).
+[mục lục tài liệu](docs/README.md).
+
+Để dựng trên máy khác, bắt đầu tại [tooling/README.md](tooling/README.md). Hai cách chạy realtime
+được mô tả riêng cho [Docker Compose](docs/runbooks/realtime-docker.md) và
+[Windows native](docs/runbooks/realtime-windows.md).

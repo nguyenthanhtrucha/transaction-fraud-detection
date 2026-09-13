@@ -4,7 +4,6 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $apiDir = Join-Path $projectRoot 'apps\api'
 $webDir = Join-Path $projectRoot 'apps\web'
 $localDir = Join-Path $projectRoot '.local'
-$pgBin = 'C:\Program Files\PostgreSQL\18\bin'
 New-Item -ItemType Directory -Force -Path $localDir | Out-Null
 $python = Join-Path $projectRoot '.venv\Scripts\python.exe'
 $envFile = Join-Path $apiDir '.env'
@@ -28,7 +27,14 @@ if (-not $env:DEMO_USER_PASSWORD) {
     }
     $env:DEMO_USER_PASSWORD = (Get-Content -LiteralPath $demoPasswordFile -Raw).Trim()
 }
-& "$pgBin\pg_isready.exe" -h 127.0.0.1 -p 5432 | Out-Null
+$pgReady = Get-Command 'pg_isready' -ErrorAction SilentlyContinue
+if (-not $pgReady) {
+    $pgReady = Get-ChildItem 'C:\Program Files\PostgreSQL\*\bin\pg_isready.exe' -ErrorAction SilentlyContinue |
+        Sort-Object { [int]$_.Directory.Parent.Name } -Descending | Select-Object -First 1
+}
+if (-not $pgReady) { throw 'Không tìm thấy pg_isready. Cài PostgreSQL 16+ hoặc thêm thư mục bin vào PATH.' }
+$pgReadyPath = if ($pgReady.Source) { $pgReady.Source } else { $pgReady.FullName }
+& $pgReadyPath -h 127.0.0.1 -p 5432 | Out-Null
 if ($LASTEXITCODE -ne 0) {
     throw 'PostgreSQL is not available on 127.0.0.1:5432. Start the PostgreSQL service first.'
 }
@@ -43,7 +49,8 @@ function Test-Endpoint([string]$url) {
 # blocking the API from starting at all.
 $redisUp = Test-NetConnection -ComputerName 127.0.0.1 -Port 56379 -InformationLevel Quiet -WarningAction SilentlyContinue
 # Use the Redis container from Docker Desktop when it is available.
-$docker = 'C:\Program Files\Docker\Docker\resources\bin\docker.exe'
+$dockerCommand = Get-Command 'docker' -ErrorAction SilentlyContinue
+$docker = if ($dockerCommand) { $dockerCommand.Source } else { 'C:\Program Files\Docker\Docker\resources\bin\docker.exe' }
 if (-not $redisUp -and (Test-Path -LiteralPath $docker)) {
     & $docker version --format '{{.Server.Version}}' 2>$null | Out-Null
     if ($LASTEXITCODE -eq 0) {
@@ -90,7 +97,10 @@ if (-not (Test-Endpoint 'http://127.0.0.1:8001/health')) {
     $apiProc.Id | Set-Content "$localDir\api.pid"
 }
 if (-not (Test-Endpoint 'http://127.0.0.1:8000')) {
-    $webProc = Start-Process -FilePath 'C:\Program Files\nodejs\node.exe' -ArgumentList 'node_modules/vite/bin/vite.js --host 127.0.0.1 --port 8000 --strictPort' -WorkingDirectory $webDir -WindowStyle Hidden -PassThru -RedirectStandardOutput "$localDir\web.log" -RedirectStandardError "$localDir\web-error.log"
+    $nodeCommand = Get-Command 'node' -ErrorAction SilentlyContinue
+    $node = if ($nodeCommand) { $nodeCommand.Source } else { 'C:\Program Files\nodejs\node.exe' }
+    if (-not (Test-Path -LiteralPath $node)) { throw 'Không tìm thấy Node.js. Cài Node 20.19+ hoặc thêm node vào PATH.' }
+    $webProc = Start-Process -FilePath $node -ArgumentList 'node_modules/vite/bin/vite.js --host 127.0.0.1 --port 8000 --strictPort' -WorkingDirectory $webDir -WindowStyle Hidden -PassThru -RedirectStandardOutput "$localDir\web.log" -RedirectStandardError "$localDir\web-error.log"
     $webProc.Id | Set-Content "$localDir\web.pid"
 }
 # /health/ready also requires Redis, so only demand it when Redis is up.
