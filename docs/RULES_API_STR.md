@@ -6,7 +6,7 @@
 - `TM-02` và `TM-03` dùng cửa sổ riêng; chỉ cộng cùng tiền tệ và không tính dòng tiền ra xảy ra trước lần nhận đầu tiên trong cửa sổ.
 - `TM-04` chỉ kết luận có vòng khi chu trình chứa cạnh của giao dịch đang xét; kết quả bị cắt bởi giới hạn đồ thị được đánh dấu là chưa chắc chắn.
 - `TM-05`, `FRD-01`–`FRD-04` dùng cửa sổ, baseline, tuổi thiết bị và hệ số cấu hình trong bảng `rules`.
-- `TM-07` bổ sung phát hiện chia nhỏ tiền mặt quanh ngưỡng báo cáo; `FRD-05` bổ sung burst giao dịch giá trị cao tới nhiều tài khoản đích.
+- TM-07 phát hiện tài khoản mới có số lượng và tổng giá trị giao dịch lớn trong một cửa sổ thời gian xác định. FRD-05 phát hiện trường hợp cùng một thiết bị được sử dụng để giao dịch cho nhiều khách hàng khác nhau.
 - `AUTH-SIG-01` tổng hợp bằng chứng OTP/login trong PostgreSQL. Bằng chứng AUTH chỉ được tính một lần trong `FRD-02`/`FRD-04` và không tạo `transaction_rule_matches` độc lập.
 - Watchlist chỉ có hiệu lực từ `created_at` đến trước `expires_at`. IP thiếu không được coi là IP mới; quốc gia IP phải do nguồn ingestion tin cậy cung cấp.
 - Một lượt đánh giá sử dụng đúng một snapshot cấu hình. `rule_version`, tham số và ID bằng chứng được lưu trong `matched_signals`.

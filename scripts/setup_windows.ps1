@@ -7,7 +7,7 @@ $requirements = Join-Path $root 'apps\api\requirements-dev.txt'
 $envFile = Join-Path $root 'apps\api\.env'
 $envExample = Join-Path $root 'apps\api\.env.example'
 
-Write-Host '== hệ thống giám sát giao dịch và phát hiện gian lận setup ==' -ForegroundColor Cyan
+Write-Host '== Transaction Monitoring and Fraud Detection setup ==' -ForegroundColor Cyan
 
 if (-not (Test-Path $python)) {
     $launcher = Get-Command py -ErrorAction SilentlyContinue
@@ -23,7 +23,7 @@ if (-not (Test-Path $python)) {
     throw "Cannot create .venv at $venvDir"
 }
 
-Write-Host 'Cài Python dependencies...'
+Write-Host 'Installing Python dependencies...'
 & $python -m pip install -r $requirements
 if ($LASTEXITCODE -ne 0) { throw 'Python dependency installation failed.' }
 & $python -m pip check

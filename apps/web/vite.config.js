@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react';
 // VITE_API_BASE_URL (see .env.example).
 export default defineConfig({
   base: './',
+  cacheDir: '../../.local/vite-cache',
   plugins: [react()],
   server: { port: 8000, strictPort: true, open: true },
   preview: { port: 8000, strictPort: true },
