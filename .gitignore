@@ -29,3 +29,6 @@ docs/gd3/
 *.p12
 *.pfx
 ~$*
+.codex_tmp/
+.codex_work/
+ppt_rebuild/
